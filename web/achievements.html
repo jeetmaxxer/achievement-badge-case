@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Achievement Badge Case</title>
+<style>
+html,body{height:100%;margin:0;background:#0f0c15}
+kanto-case{position:fixed;inset:0;width:100%;height:100%}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<script type="module">
+import './kanto-case.js';
+{
+// the published page keeps its model and studio light as stored assets; a local server serves the files next to it
+const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:';
+globalThis.__KC_TEST__ = LOCAL && new URLSearchParams(location.search).has('kctest');
+const kc = document.createElement('kanto-case');
+kc.setAttribute('set', 'achievements');
+if (!LOCAL) {
+  kc.setAttribute('src', '/_blob/e241f884e277d834281731fbf886c356');
+  kc.setAttribute('light', '/_blob/87ccfb86f8226c38bd390c64159bbaf8');
+} else if (!new URLSearchParams(location.search).has('whole')) {   // as the site loads it: the closed case, then the inside
+  kc.setAttribute('src', 'achievements_case.shell.glb');
+  kc.setAttribute('interior', 'achievements_case.inside.glb');
+}
+kc.data = {trainer: {name:'Collector'}};   // no badge list: the demo shows every badge earned
+document.body.append(kc);
+}
+</script>
+</body>
+</html>

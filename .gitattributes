@@ -1,0 +1,10 @@
+# Blender scenes are large binaries: keep them in Git LFS
+*.blend filter=lfs diff=lfs merge=lfs -text
+
+# Never touch line endings in models, images or the pre-compressed site files
+*.glb binary
+*.hdr binary
+*.png binary
+*.jpg binary
+*.avif binary
+vercel-site/*.[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].* binary

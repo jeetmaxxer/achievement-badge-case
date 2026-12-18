@@ -1,0 +1,16 @@
+# Dependencies (reinstall with: cd tools && npm install)
+node_modules/
+
+# Blender's automatic backups and one-off safety copies
+*.blend1
+*.blend2
+*.before_*.blend
+
+# Vercel's local link and personal Claude settings
+.vercel/
+.claude/settings.local.json
+
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store

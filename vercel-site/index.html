@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f0c15">
+<title>Achievement Badge Case</title>
+<meta name="description" content="Slabcash achievement badges in a leather case. Open it and pick a badge up to look at it.">
+<!-- what the closed case needs starts downloading at once: the code (one bundle with three.js), the case's model and
+     the studio light, which wait in the cache while the viewer sets up WebGL.  The inside (cushion, lining, badges) is
+     not preloaded: the viewer fetches it once the case's file is in, so it doesn't share the line with it.  The files
+     are named by their content (tools/build_site.mjs writes the names in here) and cached for good; this page is not -->
+<link rel="modulepreload" href="kanto-case.50dacc01a7.js">
+<link rel="preload" href="achievements_case.shell.38745059ce.glb" as="fetch" crossorigin>
+<link rel="preload" href="studio.d3ee1099a2.hdr" as="fetch" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+html,body{height:100%;margin:0;background:#0f0c15}
+kanto-case{position:fixed;inset:0;width:100%;height:100%}
+</style>
+</head>
+<body>
+<script type="module">
+import './kanto-case.50dacc01a7.js';
+{
+const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+globalThis.__KC_TEST__ = LOCAL && new URLSearchParams(location.search).has('kctest');
+const kc = document.createElement('kanto-case');
+kc.setAttribute('set', 'achievements');
+kc.setAttribute('src', 'achievements_case.shell.38745059ce.glb');        // the closed case (preloaded above)
+kc.setAttribute('interior', 'achievements_case.inside.dafd040622.glb');  // the inside, fetched once the case is in
+kc.setAttribute('light', 'studio.d3ee1099a2.hdr');
+kc.data = {trainer: {name:'Collector'}};   // no badge list: the demo shows every badge earned
+document.body.append(kc);
+}
+</script>
+</body>
+</html>
